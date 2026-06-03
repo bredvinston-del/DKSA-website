@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДКСА | Донецкий колледж строительства и архитектуры</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.5;
+            background-color: #ffffff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: #0f172a;
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+        .logo span {
+            color: #f59e0b;
+        }
+        .logo small {
+            font-size: 11px;
+            font-weight: 400;
+            display: block;
+            color: #94a3b8;
+        }
+        .nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: #f59e0b;
+        }
+        /* Стиль для кнопки "Приемная комиссия" в меню */
+        .nav-btn {
+            background-color: #f59e0b;
+            color: #0f172a !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+        }
+        .nav-btn:hover {
+            background-color: #d97706;
+            color: white !important;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #d97706;
+            transform: scale(1.02);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f59e0b;
+            color: #f59e0b;
+        }
+        .btn-outline:hover {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text h1 span {
+            color: #f59e0b;
+        }
+        .hero-text p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat h3 {
+            font-size: 32px;
+            color: #f59e0b;
+        }
+        .hero-card {
+            flex: 1;
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 2px solid #f59e0b;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.3);
+        }
+        .hero-card h2 {
+            font-size: 28px;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+        .hero-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .hero-card .gpou {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+        .hero-card .number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #f59e0b;
+            margin: 20px 0;
+        }
+        .hero-card .line {
+            width: 80px;
+            height: 3px;
+            background: #f59e0b;
+            margin: 20px auto;
+        }
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: #f59e0b;
+            margin: 16px auto 0;
+            border-radius: 4px;
+        }
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .specialty-card {
+            background: #f8fafc;
+            padding: 32px 24px;
+            border-radius: 24px;
+            transition: 0.3s;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .specialty-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.1);
+            border-color: #f59e0b;
+        }
+        .specialty-card i {
+            font-size: 48px;
+            color: #f59e0b;
+            margin-bottom: 20px;
+        }
+        .specialty-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+        .about {
+            background-color: #f1f5f9;
+        }
+        .about-flex {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+        .about-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+        .about-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .about-list i {
+            color: #f59e0b;
+            font-size: 20px;
+        }
+        .about-card {
+            flex: 1;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid #f59e0b;
+        }
+        .about-card h3 {
+            font-size: 24px;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+        .about-card .big-number {
+            font-size: 52px;
+            font-weight: 800;
+            color: #f59e0b;
+            margin: 15px 0;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f8fafc;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        .gallery-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        .gallery-info {
+            padding: 16px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .rule-card {
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .rule-card i {
+            font-size: 40px;
+            color: #f59e0b;
+            margin-bottom: 15px;
+        }
+        .contact-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info p {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+        }
+        .form {
+            flex: 1;
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 28px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 28px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 32px;
+            font-size: 14px;
+        }
+
+        /* Стили для модального окна */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow-y: auto;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 30px auto;
+            padding: 0;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            animation: modalSlide 0.3s ease-out;
+        }
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .modal-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 24px 24px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .modal-header h2 i {
+            color: #f59e0b;
+            margin-right: 10px;
+        }
+        .close-btn {
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            line-height: 1;
+        }
+        .close-btn:hover {
+            color: #f59e0b;
+        }
+        .modal-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .modal-body h3 {
+            color: #f59e0b;
+            margin: 20px 0 10px 0;
+            font-size: 20px;
+        }
+        .modal-body h3:first-child {
+            margin-top: 0;
+        }
+        .modal-body .schedule {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 16px;
+            margin: 15px 0;
+        }
+        .modal-body .docs-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .modal-body .docs-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-body .docs-list li i {
+            color: #f59e0b;
+            width: 20px;
+        }
+        .modal-body .address {
+            background: #f59e0b20;
+            padding: 15px;
+            border-radius: 16px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+        .announcement {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 32px; }
+            .section-title { font-size: 28px; }
+            .nav a { margin-left: 18px; font-size: 14px; }
+            .header-flex { flex-direction: column; }
+            .hero-card h2 { font-size: 22px; }
+            .hero-card .number { font-size: 36px; }
+            .modal-content { margin: 20px auto; width: 95%; }
+            .modal-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            ДКСА <span>| Строительный</span>
+            <small>ГОСУДАРСТВЕННОЕ ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ</small>
+        </div>
+        <div class="nav">
+            <a href="#">Главная</a>
+            <a href="#specialties">Специальности</a>
+            <a href="#gallery">Фотогалерея</a>
+            <a href="#rules">Поступление</a>
+            <a href="#contact">Контакты</a>
+            <!-- Новая кнопка "Приемная комиссия" -->
+            <a href="#" class="nav-btn" id="openModalBtn"><i class="fas fa-envelope-open-text"></i> Приемная комиссия</a>
+        </div>
+        <a href="#contact" class="btn">Подать заявку</a>
+    </div>
+</header>
+
+<!-- Модальное окно -->
+<div id="commissionModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-gavel"></i> Приёмная комиссия ДКСА</h2>
+            <span class="close-btn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="announcement">
+                📢 Стартовала работа приёмной комиссии! 📢
+            </div>
+            <p>Отборочная комиссия ждет поступающих для подачи документов на поступление в <strong>ГБПОУ "Донецкий колледж строительства и архитектуры"</strong>. Успейте подать заявление до <strong>15 августа</strong>.</p>
+            
+            <h3><i class="fas fa-clock"></i> График работы</h3>
+            <div class="schedule">
+                <strong>пн-пт</strong> - 9:00-16:00<br>
+                <strong>сб</strong> - 9:00 - 13:00<br>
+                без перерыва
+            </div>
+
+            <h3><i class="fas fa-file-alt"></i> ПЕРЕЧЕНЬ ДОКУМЕНТОВ</h3>
+            <p style="font-size: 14px; color: #64748b;">кроме случаев подачи заявления с использованием функционала федеральной государственной информационной системы ЕПГУ</p>
+            <ul class="docs-list">
+                <li><i class="fas fa-passport"></i> Оригинал и ксерокопия паспорта РФ абитуриента (2 экз.), свидетельство о рождении</li>
+                <li><i class="fas fa-users"></i> Ксерокопия паспорта РФ одного из родителей (законных представителей), для лиц, не достигших совершеннолетия</li>
+                <li><i class="fas fa-graduation-cap"></i> Оригинал и копия документа об образовании</li>
+                <li><i class="fas fa-star"></i> Документ, подтверждающий право преимущественного приема (при наличии)</li>
+                <li><i class="fas fa-id-card"></i> Копия ИНН</li>
+                <li><i class="fas fa-id-card"></i> Копия СНИЛС (2 экз.)</li>
+                <li><i class="fas fa-notes-medical"></i> Копия ОМС (2 экз.)</li>
+                <li><i class="fas fa-camera"></i> 6 фотографий (3×4)</li>
+                <li><i class="fas fa-file-medical"></i> Медицинская справка + прививочная форма 063/у</li>
+                <li><i class="fas fa-id-card"></i> Приписное свидетельство или военный билет (при наличии)</li>
+                <li><i class="fas fa-file-signature"></i> Согласие на обработку персональных данных</li>
+                <li><i class="fas fa-book"></i> 2 тетради в клетку</li>
+                <li><i class="fas fa-folder"></i> Папка с завязками</li>
+                <li><i class="fas fa-envelope"></i> Конверт 1 шт.</li>
+            </ul>
+
+            <h3><i class="fas fa-map-marker-alt"></i> Адрес приемной комиссии</h3>
+            <div class="address">
+                📍 г. Донецк, пр-т Комсомольский, 3
+            </div>
+
+            <div style="text-align: center; margin-top: 25px; padding: 15px; background: #f59e0b20; border-radius: 16px;">
+                🎉 <strong>МЫ ЖДЁМ ИМЕННО ТЕБЯ!</strong> 🎉
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Главная секция -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <h1>ДОНЕЦКИЙ КОЛЛЕДЖ <span>СТРОИТЕЛЬСТВА И АРХИТЕКТУРЫ</span></h1>
+            <p><strong>Государственное профессиональное образовательное учреждение</strong><br>
+            Приглашаем абитуриентов на 2025/2026 учебный год! Стань профессионалом в строительной отрасли вместе с лучшим учебным заведением Донбасса.</p>
+            <a href="#contact" class="btn">Стать студентом →</a>
+            <div class="hero-stats">
+                <div class="stat"><h3>70+</h3><span>лет истории</span></div>
+                <div class="stat"><h3>12+</h3><span>специальностей</span></div>
+                <div class="stat"><h3>1000+</h3><span>выпускников</span></div>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h2>ДОНЕЦКИЙ КОЛЛЕДЖ</h2>
+            <h3>СТРОИТЕЛЬСТВА И АРХИТЕКТУРЫ</h3>
+            <div class="gpou">ГОСУДАРСТВЕННОЕ ПРОФЕССИОНАЛЬНОЕ ОБРАЗОВАТЕЛЬНОЕ УЧРЕЖДЕНИЕ</div>
+            <div class="line"></div>
+            <div class="number">№19</div>
+            <div class="line"></div>
+            <p style="margin-top: 15px; font-size: 14px; color: #94a3b8;">Лицензия № 001</p>
+        </div>
+    </div>
+</section>
+
+<!-- Специальности -->
+<section id="specialties" class="section">
+    <div class="container">
+        <div class="section-title">Наши специальности</div>
+        <div class="specialties-grid">
+            <div class="specialty-card"><i class="fas fa-drafting-compass"></i><h3>Строительство и эксплуатация зданий</h3><p>Техник-строитель, прораб, сметчик</p><div class="badge">Бюджет / Контракт</div></div>
+            <div class="specialty-card"><i class="fas fa-city"></i><h3>Градостроительство</h3><p>Планировка городов, ландшафтный дизайн</p><div class="badge">Бюджет / Контракт</div></div>
+            <div class="specialty-card"><i class="fas fa-hard-hat"></i><h3>Промышленное гражданское строительство</h3><p>Инженер-строитель, контроль качества</p><div class="badge">Бюджет / Контракт</div></div>
+            <div class="specialty-card"><i class="fas fa-paint-roller"></i><h3>Дизайн архитектурной среды</h3><p>Архитектор-дизайнер, 3D-визуализатор</p><div class="badge">Бюджет / Контракт</div></div>
+            <div class="specialty-card"><i class="fas fa-trowel"></i><h3>Монтаж и эксплуатация оборудования</h3><p>Специалист по инженерным сетям</p><div class="badge">Бюджет / Контракт</div></div>
+            <div class="specialty-card"><i class="fas fa-chart-line"></i><h3>Экономика и бухучет (строительство)</h3><p>Экономист стройки, финансист</p><div class="badge">Бюджет / Контракт</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- О колледже -->
+<section id="about" class="about section">
+    <div class="container about-flex">
+        <div class="about-text">
+            <h2>ГПОУ <span style="color:#f59e0b;">«Донецкий колледж строительства и архитектуры»</span></h2>
+            <p><strong>№19 в системе образования ДНР</strong> — это современная материально-техническая база, опытные преподаватели-практики и гарантированное трудоустройство.</p>
+            <ul class="about-list">
+                <li><i class="fas fa-check-circle"></i> Государственная аккредитация и диплом образца ДНР</li>
+                <li><i class="fas fa-check-circle"></i> Практика на реальных стройках с первого курса</li>
+                <li><i class="fas fa-check-circle"></i> Стипендии, общежитие, отсрочка от армии</li>
+                <li><i class="fas fa-check-circle"></i> Возможность поступления в вузы ДНР и РФ без экзаменов</li>
+            </ul>
+            <a href="#contact" class="btn-outline btn">Приемная комиссия</a>
+        </div>
+        <div class="about-card">
+            <i class="fas fa-building" style="font-size: 48px; color: #f59e0b; margin-bottom: 15px;"></i>
+            <h3>ДКСА</h3>
+            <div class="big-number">№19</div>
+            <p>Государственное профессиональное<br>образовательное учреждение</p>
+        </div>
+    </div>
+</section>
+
+<!-- Фотогалерея -->
+<section id="gallery" class="section">
+    <div class="container">
+        <div class="section-title">Строительная отрасль</div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=400&h=250&fit=crop');"></div><div class="gallery-info">🏗️ Строительная практика</div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=250&fit=crop');"></div><div class="gallery-info">👷‍♂️ Учебные мастерские</div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1564069114553-7215e1ff189f?w=400&h=250&fit=crop');"></div><div class="gallery-info">🏛️ Современные аудитории</div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1581094794329-c8112f89af12?w=400&h=250&fit=crop');"></div><div class="gallery-info">🔧 Геодезические работы</div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=400&h=250&fit=crop');"></div><div class="gallery-info">🏫 Учебный процесс</div></div>
+            <div class="gallery-item"><div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=250&fit=crop');"></div><div class="gallery-info">🎓 Выпускники</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Правила поступления -->
+<section id="rules" class="section" style="background-color: #f8fafc;">
+    <div class="container">
+        <div class="section-title">Как поступить в ДКСА?</div>
+        <div class="rules-grid">
+            <div class="rule-card"><i class="fas fa-file-alt"></i><h3>Шаг 1</h3><p>Подать заявление и пакет документов</p></div>
+            <div class="rule-card"><i class="fas fa-calculator"></i><h3>Шаг 2</h3><p>Пройти собеседование или сдать вступительные</p></div>
+            <div class="rule-card"><i class="fas fa-calendar-alt"></i><h3>Шаг 3</h3><p>Сроки подачи: с 20 июня по 25 августа 2025</p></div>
+            <div class="rule-card"><i class="fas fa-graduation-cap"></i><h3>Шаг 4</h3><p>Зачисление на бюджет / контракт</p></div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#contact" class="btn">Подать заявку онлайн →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="section-title">Приёмная комиссия</div>
+        <div class="contact-flex">
+            <div class="contact-info">
+                <h3>ГПОУ «Донецкий колледж строительства и архитектуры»</h3>
+                <p><i class="fas fa-map-marker-alt"></i> г. Донецк, пр-т Комсомольский, 3</p>
+                <p><i class="fas fa-phone-alt"></i> +7 (856) 311-22-33</p>
+                <p><i class="fas fa-envelope"></i> priem@dksa-donetsk.ru</p>
+                <p><i class="fas fa-clock"></i> Пн-Пт: 9:00-16:00, Сб: 9:00-13:00</p>
+                <div style="margin-top: 25px;">
+                    <a href="#" style="color:#f59e0b; margin-right: 20px; font-size: 28px;"><i class="fab fa-telegram"></i></a>
+                    <a href="#" style="color:#f59e0b; margin-right: 20px; font-size: 28px;"><i class="fab fa-vk"></i></a>
+                    <a href="#" style="color:#f59e0b; font-size: 28px;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="form">
+                <h3>📝 Оставить заявку</h3>
+                <form action="#" method="post">
+                    <div class="input-group"><input type="text" placeholder="ФИО" required></div>
+                    <div class="input-group"><input type="tel" placeholder="Телефон" required></div>
+                    <div class="input-group"><input type="email" placeholder="Email"></div>
+                    <div class="input-group">
+                        <select>
+                            <option>Выберите специальность</option>
+                            <option>Строительство и эксплуатация зданий</option>
+                            <option>Градостроительство</option>
+                            <option>Промышленное гражданское строительство</option>
+                            <option>Дизайн архитектурной среды</option>
+                        </select>
+                    </div>
+                    <div class="input-group"><textarea placeholder="Ваш вопрос"></textarea></div>
+                    <button type="submit" class="btn" style="width:100%;">Отправить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2025 ГПОУ «Донецкий колледж строительства и архитектуры» (ДКСА) | №19</p>
+        <p>Прием на 2025-2026 учебный год открыт!</p>
+    </div>
+</footer>
+
+<script>
+    // Плавный скролл
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        });
+    });
+
+    // Модальное окно
+    const modal = document.getElementById('commissionModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.querySelector('.close-btn');
+
+    openBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn.addEventListener('click', function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    });
+
+    window.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    });
+</script>
+</body>
+</html>
